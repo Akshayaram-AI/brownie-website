@@ -10,22 +10,7 @@
 }
 
 /* Reset for common elements, but not absolutely positioned items */
-body,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol,
-li,
-figure,
-figcaption,
-blockquote,
-dl,
-dd {
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd {
   margin: 0;
   padding: 0;
 }
@@ -46,9 +31,9 @@ html {
 }
 
 body {
-  font-family: "Manrope", sans-serif;
-  background-color: #f9f7f2;
-  color: #2d2420;
+  font-family: 'Manrope', sans-serif;
+  background-color: #F9F7F2;
+  color: #2D2420;
   overflow-x: hidden;
   max-width: 100vw;
   cursor: auto;
@@ -89,7 +74,7 @@ body {
   position: fixed;
   pointer-events: none;
   z-index: 9999;
-  background-color: #5d4037;
+  background-color: #5D4037;
   border-radius: 50%;
   opacity: 0;
   transform-origin: center;
@@ -136,8 +121,7 @@ body {
 }
 
 @keyframes subtle-wiggle {
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(-1deg);
   }
   50% {
@@ -146,8 +130,7 @@ body {
 }
 
 @keyframes wiggle-bounce {
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(-5deg) translateY(-2px);
   }
   50% {
@@ -195,15 +178,15 @@ html.lenis {
 
 /* Grid Pattern */
 .flecto-grid {
-  background-image: linear-gradient(rgba(45, 36, 32, 0.05) 1px, transparent 1px),
+  background-image: 
+    linear-gradient(rgba(45, 36, 32, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(45, 36, 32, 0.05) 1px, transparent 1px);
   background-size: 100px 100px;
 }
 
 /* Star Shape Decorations */
 @keyframes float {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
@@ -214,7 +197,7 @@ html.lenis {
 .star-decoration {
   position: absolute;
   font-size: 24px;
-  color: #c66c49;
+  color: #C66C49;
   opacity: 0.15;
   animation: float 8s ease-in-out infinite;
   pointer-events: none;
@@ -247,13 +230,13 @@ html.lenis {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 3px solid #c66c49;
+  border: 3px solid #C66C49;
 }
 
 .shape-square {
   width: 35px;
   height: 35px;
-  border: 3px solid #c66c49;
+  border: 3px solid #C66C49;
   transform: rotate(45deg);
 }
 
@@ -262,13 +245,13 @@ html.lenis {
   height: 0;
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
-  border-bottom: 35px solid #c66c49;
+  border-bottom: 35px solid #C66C49;
 }
 
 .shape-diamond {
   width: 30px;
   height: 30px;
-  background: #c66c49;
+  background: #C66C49;
   transform: rotate(45deg);
 }
 
@@ -285,7 +268,7 @@ html.lenis {
   position: absolute;
   width: 30px;
   height: 48px;
-  background: #c66c49;
+  background: #C66C49;
   border-radius: 50px 50px 0 0;
 }
 
@@ -298,8 +281,7 @@ html.lenis {
 }
 
 @keyframes float-shape {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0) rotate(0deg);
   }
   50% {
@@ -318,10 +300,7 @@ html.lenis {
 }
 
 /* Rounded Corners */
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
   border-radius: 0.5rem !important;
 }
 
@@ -334,13 +313,8 @@ select {
 }
 
 /* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Playfair Display", serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
   letter-spacing: 0.025em;
 }
 
@@ -363,8 +337,7 @@ h6 {
 }
 
 /* Weight and price labels */
-.weight-label,
-.price-label {
+.weight-label, .price-label {
   letter-spacing: 0.02em;
   font-weight: 600;
 }
@@ -374,8 +347,7 @@ h6 {
   display: none;
 }
 
-html,
-body {
+html, body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -398,23 +370,23 @@ body {
 }
 
 .overflow-y-scroll::-webkit-scrollbar-thumb {
-  background: #c66c49;
+  background: #C66C49;
   border-radius: 10px;
 }
 
 .overflow-y-scroll::-webkit-scrollbar-thumb:hover {
-  background: #a5523a;
+  background: #A5523A;
 }
 
 .overflow-y-scroll {
   scrollbar-width: thin !important;
-  scrollbar-color: #c66c49 #f1f1f1 !important;
+  scrollbar-color: #C66C49 #f1f1f1 !important;
 }
 
 /* Selection */
 ::selection {
-  background-color: #c66c49;
-  color: #f9f7f2;
+  background-color: #C66C49;
+  color: #F9F7F2;
 }
 
 /* Carousel Container Override - Prevent global CSS interference */
@@ -459,7 +431,7 @@ body {
     min-height: 280px !important;
     object-fit: contain !important;
   }
-
+  
   .product-modal {
     background: #f9f7f2;
   }
@@ -491,3 +463,6 @@ body {
 }
 
 /* Fix for sticky positioning with smooth scroll transforms */
+#menu-section {
+  transform-style: preserve-3d;
+}
