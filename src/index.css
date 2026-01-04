@@ -1,0 +1,493 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent Tailwind base from breaking absolute positioning */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Reset for common elements, but not absolutely positioned items */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Do NOT reset margin/padding for absolutely or fixed positioned elements */
+[style*="position: absolute"],
+[style*="position: fixed"],
+.carousel-container *,
+.carousel-container {
+  /* Preserve inline styles for positioning */
+}
+
+html {
+  cursor: auto;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background-color: #f9f7f2;
+  color: #2d2420;
+  overflow-x: hidden;
+  max-width: 100vw;
+  cursor: auto;
+  /* Improve rendering performance */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.custom-cursor .brownie-chunk {
+  filter: drop-shadow(0 2px 4px rgba(45, 36, 32, 0.3));
+  animation: subtle-wiggle 2s ease-in-out infinite;
+}
+
+.custom-cursor.hover .brownie-chunk {
+  animation: wiggle-bounce 0.6s ease-in-out infinite;
+  transform: scale(1.3);
+}
+
+/* Brownie Crumbs */
+.brownie-crumb {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  background-color: #5d4037;
+  border-radius: 50%;
+  opacity: 0;
+  transform-origin: center;
+  animation: crumb-fall 1.2s ease-out forwards;
+  box-shadow: 0 1px 2px rgba(45, 36, 32, 0.2);
+}
+
+@keyframes crumb-fall {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(25px) rotate(180deg) scale(0.2);
+  }
+}
+
+/* Sprinkles */
+.sprinkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: sprinkle-fall 2s ease-in forwards;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes sprinkle-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+@keyframes subtle-wiggle {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes wiggle-bounce {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(5deg) translateY(2px);
+  }
+}
+
+/* Optimize card performance */
+.brownie-card {
+  contain: layout style paint;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.brownie-card:hover {
+  will-change: transform;
+}
+
+.brownie-card img {
+  content-visibility: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth Scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Grid Pattern */
+.flecto-grid {
+  background-image: linear-gradient(rgba(45, 36, 32, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 36, 32, 0.05) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+/* Star Shape Decorations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+.star-decoration {
+  position: absolute;
+  font-size: 24px;
+  color: #c66c49;
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.star-decoration:nth-child(2) {
+  animation-delay: 2s;
+  animation-duration: 10s;
+}
+
+.star-decoration:nth-child(3) {
+  animation-delay: 4s;
+  animation-duration: 12s;
+}
+
+.star-decoration:nth-child(4) {
+  animation-delay: 6s;
+  animation-duration: 9s;
+}
+
+/* Background Shapes */
+.shape-decoration {
+  position: absolute;
+  opacity: 0.12;
+  pointer-events: none;
+  animation: float-shape 10s ease-in-out infinite;
+}
+
+.shape-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #c66c49;
+}
+
+.shape-square {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #c66c49;
+  transform: rotate(45deg);
+}
+
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid #c66c49;
+}
+
+.shape-diamond {
+  width: 30px;
+  height: 30px;
+  background: #c66c49;
+  transform: rotate(45deg);
+}
+
+.shape-heart {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  transform: rotate(-45deg);
+}
+
+.shape-heart::before,
+.shape-heart::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 48px;
+  background: #c66c49;
+  border-radius: 50px 50px 0 0;
+}
+
+.shape-heart::before {
+  left: -15px;
+}
+
+.shape-heart::after {
+  top: -15px;
+}
+
+@keyframes float-shape {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(180deg);
+  }
+}
+
+.shape-decoration:nth-child(odd) {
+  animation-delay: 1.5s;
+  animation-duration: 12s;
+}
+
+.shape-decoration:nth-child(even) {
+  animation-delay: 3s;
+  animation-duration: 14s;
+}
+
+/* Rounded Corners */
+button,
+input,
+textarea,
+select {
+  border-radius: 0.5rem !important;
+}
+
+.rounded-card {
+  border-radius: 1rem;
+}
+
+.rounded-image {
+  border-radius: 0.75rem;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.025em;
+}
+
+/* Brownie name styling with letter spacing */
+.brownie-card h4 {
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+/* Menu category titles with better spacing */
+.menu-category-title {
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+/* Product modal title */
+.product-modal-title {
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+/* Weight and price labels */
+.weight-label,
+.price-label {
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+/* Hide default scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Prevent * selector from affecting carousel */
+*:not(.carousel-container):not(.carousel-container *) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Show scrollbar for checkout modal */
+.overflow-y-scroll::-webkit-scrollbar {
+  display: block !important;
+  width: 8px;
+}
+
+.overflow-y-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.overflow-y-scroll::-webkit-scrollbar-thumb {
+  background: #c66c49;
+  border-radius: 10px;
+}
+
+.overflow-y-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a5523a;
+}
+
+.overflow-y-scroll {
+  scrollbar-width: thin !important;
+  scrollbar-color: #c66c49 #f1f1f1 !important;
+}
+
+/* Selection */
+::selection {
+  background-color: #c66c49;
+  color: #f9f7f2;
+}
+
+/* Carousel Container Override - Prevent global CSS interference */
+.carousel-container,
+.carousel-container * {
+  box-sizing: border-box !important;
+}
+
+.carousel-container {
+  position: relative !important;
+}
+
+/* Critical: Prevent ANY Tailwind or global CSS from affecting carousel positioning */
+.carousel-container [style*="position: absolute"] {
+  position: absolute !important;
+  /* Preserve all inline positioning styles */
+}
+
+.carousel-container img {
+  display: block !important;
+  border: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* Prevent transforms on shape decorations from affecting carousel */
+.shape-square,
+.shape-diamond,
+.shape-heart {
+  will-change: auto !important;
+  contain: layout style !important;
+}
+/* Fix triple chocolate and other large images in modal */
+.product-modal img {
+  max-height: 100%;
+  object-fit: contain !important;
+}
+
+/* Mobile modal responsiveness */
+@media (max-width: 768px) {
+  .product-modal .modal-image {
+    max-height: 100% !important;
+    min-height: 280px !important;
+    object-fit: contain !important;
+  }
+
+  .product-modal {
+    background: #f9f7f2;
+  }
+}
+
+/* Hide cursor on mobile */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .custom-cursor,
+  .brownie-crumb,
+  .sprinkle {
+    display: none !important;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Fix for sticky positioning with smooth scroll transforms */
